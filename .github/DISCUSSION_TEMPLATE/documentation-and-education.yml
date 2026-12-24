@@ -1,0 +1,54 @@
+title: "<Docs, tutorial, or accessibility topic>"
+labels: ["Documentation & Education", "source:ui"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Feedback and questions about CoViPeL docs, tutorials, courses, workshops, and accessibility.
+
+  - type: dropdown
+    id: post_type
+    attributes:
+      label: "Discussion Type"
+      description: Select the post type.
+      options:
+        - "Product Feedback"
+        - "Question"
+        - "Bug"
+        - "Show & Tell"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: topic
+    attributes:
+      label: "Topic Area"
+      description: Select the related CoViPeL area.
+      options:
+        - "Documentation & Education"
+        - "Website"
+        - "Models & Code"
+        - "Research & Datasets"
+        - "Other"
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: "Details"
+      description: Link the page or resource and note what should be fixed, clarified, or added.
+      placeholder: |
+        ## Resource URL
+
+        ## Notes or suggested change
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: I will follow the [CoViPeL Code of Conduct](https://github.com/CoViPeL/community/blob/main/CODE_OF_CONDUCT.md).
+          required: true

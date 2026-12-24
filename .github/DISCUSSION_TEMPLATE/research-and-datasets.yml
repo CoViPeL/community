@@ -1,0 +1,58 @@
+title: "<Research or dataset topic>"
+labels: ["Research & Datasets", "source:ui"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Discuss vision and perception papers, open datasets, evaluation methods, and reproducibility.
+        Respect dataset licenses and do not post unauthorized copies of restricted data.
+
+  - type: dropdown
+    id: post_type
+    attributes:
+      label: "Discussion Type"
+      description: Select the post type.
+      options:
+        - "Question"
+        - "Product Feedback"
+        - "Bug"
+        - "General"
+        - "Show & Tell"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: topic
+    attributes:
+      label: "Topic Area"
+      description: Select the related CoViPeL area.
+      options:
+        - "Research & Datasets"
+        - "Hugging Face"
+        - "Models & Code"
+        - "Documentation & Education"
+        - "Other"
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: "Details"
+      description: Include citations, benchmark specs, license details, or your question.
+      placeholder: |
+        ## References
+
+        ## Notes or question
+
+        ## Reproduction details (optional)
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: I cited original sources and excluded restricted data.
+          required: true

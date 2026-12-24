@@ -1,0 +1,25 @@
+name: On Discussion Created
+
+on:
+  discussion:
+    types: [created]
+
+permissions:
+  contents: read
+  discussions: write
+
+jobs:
+  handle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ORG_MEMBERS_TOKEN: ${{ secrets.READ_ORG_MEMBERS_TOKEN }}
+          STRICT_SOURCE_UI: ${{ vars.STRICT_SOURCE_UI || 'false' }}
+          WELCOME_COMMENT: ${{ vars.WELCOME_COMMENT || 'false' }}
+          ENFORCE_GOVERNED_LABELS: ${{ vars.ENFORCE_GOVERNED_LABELS || 'false' }}
+        run: python .github/workflows/scripts/discussions.py on-created

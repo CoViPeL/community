@@ -1,0 +1,67 @@
+title: "<Your question>"
+labels: ["Q&A", "source:ui"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Technical questions and troubleshooting help. Mark the reply that solves your problem as the Answer when finished.
+        Remove tokens, credentials, and private files before posting.
+
+  - type: dropdown
+    id: post_type
+    attributes:
+      label: "Discussion Type"
+      description: Select the post type.
+      options:
+        - "Question"
+        - "Bug"
+        - "Product Feedback"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: topic
+    attributes:
+      label: "Topic Area"
+      description: Select the related CoViPeL area.
+      options:
+        - "Research & Datasets"
+        - "Models & Code"
+        - "Hugging Face"
+        - "Documentation & Education"
+        - "Website"
+        - "Community & Slack"
+        - "Other"
+    validations:
+      required: true
+
+  - type: textarea
+    id: question_body
+    attributes:
+      label: "Details"
+      description: State your goal, what you tried, and any logs or errors.
+      placeholder: |
+        ### Goal
+
+        ### Steps tried
+
+        ### Error output (no secrets)
+    validations:
+      required: true
+
+  - type: textarea
+    id: setup
+    attributes:
+      label: "System / versions (optional)"
+      description: OS, library versions, GPU or CPU, or browser.
+      placeholder: "Linux / Windows, Python 3.11, ..."
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: I searched existing threads and removed all secrets and private files.
+          required: true

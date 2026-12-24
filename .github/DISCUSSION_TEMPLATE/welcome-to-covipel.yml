@@ -1,0 +1,63 @@
+title: "<Introduction>"
+labels: ["Welcome to CoViPeL", "source:ui"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This category is only for introductions.
+        - Post technical questions in [Q&A](https://github.com/CoViPeL/community/discussions/categories/q-a).
+        - Do not share private personal details (phone numbers, addresses, or keys).
+        - Post one intro thread per person and add updates as replies later.
+
+  - type: textarea
+    id: bio
+    attributes:
+      label: "About you"
+      description: "Write a short intro and mention what brought you to CoViPeL."
+      placeholder: "Hi, I'm... I work on..."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: role
+    attributes:
+      label: "Current focus"
+      description: "Pick the closest option."
+      options:
+        - "Student learning vision & perception"
+        - "Academic or independent researcher"
+        - "Software or ML practitioner"
+        - "Teacher / Educator"
+        - "Open-source contributor"
+        - "Exploring CoViPeL"
+        - "Other"
+    validations:
+      required: true
+
+  - type: textarea
+    id: work
+    attributes:
+      label: "Projects or interests"
+      description: "What are you studying, building, or looking into?"
+      placeholder: "Currently working on..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: profile_links
+    attributes:
+      label: "Public links (optional)"
+      description: "Personal site, repository profile, or Hugging Face handle."
+      placeholder: |
+        https://example.org
+        https://huggingface.co/username
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: coc_ack
+    attributes:
+      label: Confirmation
+      options:
+        - label: I will follow the [CoViPeL Code of Conduct](https://github.com/CoViPeL/community/blob/main/CODE_OF_CONDUCT.md).
+          required: true

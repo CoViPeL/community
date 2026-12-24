@@ -1,0 +1,56 @@
+title: "<Project or demo title>"
+labels: ["Show and Tell", "source:ui"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share demos, benchmarks, notebooks, or papers built with CoViPeL work. Credit authors, datasets, and licenses clearly.
+
+  - type: dropdown
+    id: post_type
+    attributes:
+      label: "Discussion Type"
+      description: Select the post type.
+      options:
+        - "Show & Tell"
+        - "General"
+        - "Product Feedback"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: topic
+    attributes:
+      label: "Topic Area"
+      description: Select the related CoViPeL area.
+      options:
+        - "Research & Datasets"
+        - "Models & Code"
+        - "Hugging Face"
+        - "Documentation & Education"
+        - "Website"
+        - "Other"
+    validations:
+      required: true
+
+  - type: textarea
+    id: showcase
+    attributes:
+      label: "Overview"
+      description: Describe what you built or found, plus links or screenshots.
+      placeholder: |
+        ## What I built
+
+        ## Results
+
+        ## Links (repo, paper, demo, Hugging Face)
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: I credited sources and licenses and follow the [Code of Conduct](https://github.com/CoViPeL/community/blob/main/CODE_OF_CONDUCT.md).
+          required: true

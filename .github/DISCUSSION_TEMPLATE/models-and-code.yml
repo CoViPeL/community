@@ -1,0 +1,66 @@
+title: "<Model, code, or Hugging Face topic>"
+labels: ["Models & Code", "source:ui"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Questions, feedback, and bugs for CoViPeL models, packages, APIs, and [Hugging Face releases](https://hf.covipel.dev).
+        Email security flaws privately to hello@covipel.dev.
+
+  - type: dropdown
+    id: post_type
+    attributes:
+      label: "Discussion Type"
+      description: Select the post type.
+      options:
+        - "Question"
+        - "Bug"
+        - "Product Feedback"
+        - "Show & Tell"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: topic
+    attributes:
+      label: "Topic Area"
+      description: Select the related CoViPeL area.
+      options:
+        - "Models & Code"
+        - "Hugging Face"
+        - "Research & Datasets"
+        - "Documentation & Education"
+        - "Other"
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: "Details"
+      description: Add reproduction steps or minimal code for bugs and questions.
+      placeholder: |
+        ## Summary
+
+        ## Minimal repro or code
+
+        ## Expected vs actual output
+    validations:
+      required: true
+
+  - type: textarea
+    id: setup
+    attributes:
+      label: "System / versions (optional)"
+      description: Python, PyTorch, CUDA, OS, hardware, and package versions.
+      placeholder: "Python 3.11, PyTorch 2.x, ..."
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: I searched existing threads and removed all secrets and private files.
+          required: true

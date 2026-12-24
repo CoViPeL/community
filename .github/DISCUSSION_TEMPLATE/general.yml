@@ -1,0 +1,38 @@
+title: "<Topic title>"
+labels: ["General", "source:ui"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Open-ended topics related to CoViPeL, vision, and perception.
+        For troubleshooting questions, post in [Q&A](https://github.com/CoViPeL/community/discussions/categories/q-a) so a reply can be marked as the answer.
+
+  - type: dropdown
+    id: post_type
+    attributes:
+      label: "Discussion Type"
+      description: Select the closest label.
+      options:
+        - "General"
+        - "Question"
+        - "Product Feedback"
+        - "Show & Tell"
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: "Message"
+      description: Add background and links relevant to the thread.
+      placeholder: "Start your post here..."
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: I checked for existing threads and follow the [Code of Conduct](https://github.com/CoViPeL/community/blob/main/CODE_OF_CONDUCT.md).
+          required: true

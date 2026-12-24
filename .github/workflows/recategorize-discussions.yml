@@ -1,0 +1,43 @@
+name: Recategorize Discussions
+
+on:
+  workflow_dispatch:
+    inputs:
+      label:
+        description: "Label for discussions to move"
+        required: true
+        type: string
+      category:
+        description: "Target category name"
+        required: true
+        type: string
+      max_to_move:
+        description: "Maximum threads to move (1-100)"
+        required: true
+        type: number
+        default: 50
+      dry_run:
+        description: "Preview without moving threads"
+        required: true
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  discussions: write
+
+jobs:
+  recategorize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TARGET_LABEL: ${{ inputs.label }}
+          TARGET_CATEGORY: ${{ inputs.category }}
+          MAX_TO_MOVE: ${{ inputs.max_to_move }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: python .github/workflows/scripts/discussions.py recategorize

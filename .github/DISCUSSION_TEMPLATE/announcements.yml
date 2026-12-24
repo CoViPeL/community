@@ -1,0 +1,21 @@
+title: "<Announcement title>"
+labels: ["Announcements", "source:ui"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Official releases, events, and notices from CoViPeL maintainers.
+
+  - type: textarea
+    id: announcement_body
+    attributes:
+      label: Update
+      description: Include the summary, relevant URLs, and dates.
+      placeholder: |
+        ## Overview
+
+        ## Details
+
+        ## Links and dates
+    validations:
+      required: true

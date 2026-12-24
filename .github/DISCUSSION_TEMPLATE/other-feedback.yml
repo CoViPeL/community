@@ -1,0 +1,59 @@
+title: "<Feedback or bug title>"
+labels: ["Other Feedback", "source:ui"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Bug reports, site feedback, or community topics outside the main categories.
+        Email security flaws or private moderation issues to hello@covipel.dev.
+
+  - type: dropdown
+    id: post_type
+    attributes:
+      label: "Discussion Type"
+      description: Select the post type.
+      options:
+        - "Question"
+        - "Product Feedback"
+        - "Bug"
+        - "General"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: topic
+    attributes:
+      label: "Topic Area"
+      description: Select the related CoViPeL area.
+      options:
+        - "Website"
+        - "Community & Slack"
+        - "Hugging Face"
+        - "Models & Code"
+        - "Research & Datasets"
+        - "Documentation & Education"
+        - "Other"
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: "Details"
+      description: State expected vs actual behavior and add relevant links or screenshots.
+      placeholder: |
+        ## Observed behavior
+
+        ## Expected behavior
+
+        ## Extra context
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: I follow the [Code of Conduct](https://github.com/CoViPeL/community/blob/main/CODE_OF_CONDUCT.md) and removed sensitive details.
+          required: true

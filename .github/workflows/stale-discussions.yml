@@ -1,0 +1,30 @@
+name: Stale Discussions
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Preview matching threads without commenting or closing"
+        type: boolean
+        default: true
+  schedule:
+    - cron: "0 1 * * *"
+
+permissions:
+  contents: read
+  discussions: write
+
+jobs:
+  stale:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DORMANT_DAYS: ${{ vars.DORMANT_DAYS || '60' }}
+          CLOSE_AFTER_INACTIVE_DAYS: ${{ vars.CLOSE_AFTER_INACTIVE_DAYS || '30' }}
+          DRY_RUN: ${{ inputs.dry_run || false }}
+        run: python .github/workflows/scripts/discussions.py stale
